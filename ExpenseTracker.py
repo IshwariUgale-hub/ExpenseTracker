@@ -11,9 +11,18 @@ def ADD_Expense():
     print("Expense Added Successfully!")
 
 def VIEW_Expense():    
- 
+    title="Expense Tracker System"
+    print("\n"+ "="*80)
+    print(f"{title:^80}")
+    print( "="*80)
+    print(f"{'N0':<8} {"Name":<20} {"Category":<20} {"Amount":>15}")
+    print("-"*80)
+
+    
     for i,item in enumerate(expense):
-        print(f"{i+1}.  Name: {item['Name']}  Category: {item['Category']}  Amount: {item['Amount']}")
+        print(f"{i+1:<8} {item['Name']:<20} {item['Category']:<20} {item['Amount']:>14.2f}")
+
+    print("-"*80)
 
 
 def Calucate_total_Expense():
@@ -94,7 +103,7 @@ print("WELOCME TO  EXPENSE TRACKER!")
 
 while True:
     print("\n1. Add Expense\n2. View Expenses\n3. Calculate Total Exense\n4. Search Category\n5. Highest Expense\n6. Delete Expense\n7. Update Expense\n8. Exit\n")
-    print("--------------------------------------------------------------------")
+    print("-"*80)
     choice =int(input("\nEnter Your Choice: "))
     match choice:
         case 1: ADD_Expense()
