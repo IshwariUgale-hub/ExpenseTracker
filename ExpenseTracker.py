@@ -54,13 +54,46 @@ def Highest_Expense():
         if items['Amount']>max['Amount']:
             max=items
     print(f"Highest Expense Amount: {max['Amount']} :\nName: {max['Name']} Category:{max['Category']}")
-    
 
+
+def DELETE_Expense():
+
+    if not expense:
+        print("Expense is empty")
+        return
+
+    VIEW_Expense()  
+
+    index  =int(input("Enter Expense number to delete:"))
+    if 1<=index<=len(expense):
+        deleted=expense.pop(index-1)
+        print(f"{deleted['Name']} deleted successfully!")
+    else:
+        print("Invalid Expense Number!")    
+
+def UPDATE_Expense():
+    VIEW_Expense()
+    index =int(input("Enter Expense Number to Update:"))
+    if 1<=index<=len(expense):
+      item= expense[index-1]
+      name=input("Enter Expense name: ")
+      cat=input("Enter Category of expense: ")
+      amt=float(input("Enter Expense Amount: "))
+
+      item["Name"]=name
+      item["Category"]=cat
+      item["Amount"]=amt
+
+      print("Expense Updated Successfully")  
+      VIEW_Expense()             
+
+    else:
+       print("Invalid Expense Number!")
 
 print("WELOCME TO  EXPENSE TRACKER!") 
 
 while True:
-    print("\n1. Add Expense\n2. View Expenses\n3. Calculate Total Exense\n4. Search Category\n5. Highest Expense\n6. Exit\n")
+    print("\n1. Add Expense\n2. View Expenses\n3. Calculate Total Exense\n4. Search Category\n5. Highest Expense\n6. Delete Expense\n7. Update Expense\n8. Exit\n")
     print("--------------------------------------------------------------------")
     choice =int(input("\nEnter Your Choice: "))
     match choice:
@@ -69,5 +102,7 @@ while True:
         case 3: Calucate_total_Expense()
         case 4: Search_Category()
         case 5: Highest_Expense()
-        case 6: exit()
+        case 6: DELETE_Expense()
+        case 7: UPDATE_Expense()
+        case 8: exit()
         case _: print("Invalid Choice! Please Try Again.")
