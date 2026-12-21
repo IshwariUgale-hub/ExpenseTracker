@@ -1,4 +1,9 @@
 import json
+import os
+
+
+print("Current directory:", os.getcwd())
+print("JSON file location:", os.path.abspath("expense.json"))
 
 def loadExpense():
     try:
@@ -11,6 +16,7 @@ def loadExpense():
            
 
 expense = loadExpense()
+print("Loaded Expenses:", expense)
 
 def saveExpense():
         with open("expense.json","w",encoding="utf-8") as writeFile:
@@ -97,6 +103,7 @@ def DELETE_Expense():
     index  =int(input("Enter Expense number to delete:"))
     if 1<=index<=len(expense):
         deleted=expense.pop(index-1)
+        saveExpense()
         print(f"{deleted['Name']} deleted successfully!")
     else:
         print("Invalid Expense Number!")    
@@ -113,6 +120,7 @@ def UPDATE_Expense():
       item["Name"]=name
       item["Category"]=cat
       item["Amount"]=amt
+      saveExpense()
 
       print("Expense Updated Successfully")  
       VIEW_Expense()             
