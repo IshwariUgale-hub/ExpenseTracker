@@ -1,4 +1,23 @@
-expense = []
+import json
+
+def loadExpense():
+    try:
+        with open("expense.json","r",encoding="utf-8")as readFile:
+            return json.load(readFile)
+        
+    except FileNotFoundError:
+        return []
+
+           
+
+expense = loadExpense()
+
+def saveExpense():
+        with open("expense.json","w",encoding="utf-8") as writeFile:
+            json.dump(expense,writeFile)
+    
+
+
 def ADD_Expense():
 
     name = input("Enter Expense Name: ")
@@ -7,6 +26,8 @@ def ADD_Expense():
 
     dic={"Name":name ,"Category":category,"Amount":Amount}
     expense.append(dic)
+
+    saveExpense()
 
     print("Expense Added Successfully!")
 
